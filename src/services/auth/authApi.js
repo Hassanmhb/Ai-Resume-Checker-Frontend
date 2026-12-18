@@ -11,7 +11,9 @@ const registerController=async({username,email,password})=>{
 )
     return response.data
     } catch (error) {
-       throw new Error("user can't register")
+       console.log(error);
+       return error
+       
     }
 
 }
@@ -55,4 +57,4 @@ return response.data
     
 }
 
-module.exports={registerController,loginController,logoutController,getMeController}
+export{registerController,loginController,logoutController,getMeController}

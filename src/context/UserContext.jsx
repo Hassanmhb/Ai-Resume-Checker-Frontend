@@ -1,12 +1,10 @@
+import { createContext ,useState} from 'react'
 
-import React from 'react'
-import { createContext } from 'react'
-
- const providerContext=createContext({children})
+ export const providerContext=createContext()
 
 
-function RouterDom() {
-    const [user, setUser] = useState(null)
+export const ProvideContext=({children}) =>{
+    const [user, setUser]= useState(null)
     const [loading, setLoading] = useState(false)
 
   return (
@@ -15,5 +13,3 @@ function RouterDom() {
     </providerContext.Provider>
   )
 }
-
-export default RouterDom

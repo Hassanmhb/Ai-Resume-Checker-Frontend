@@ -1,6 +1,6 @@
 import { useContext } from "react"
-import{registerController,loginController,logoutController} from "../services/auth/authApi"
-import providerContext from "../context/UserContext"
+import {registerController,loginController,logoutController} from "../services/auth/authApi"
+import {providerContext} from "../context/UserContext"
 
 export const useAuth=()=>{
 const context =useContext(providerContext)

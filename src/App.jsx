@@ -11,6 +11,8 @@ function App() {
     <Routes>
     <Route path="/register" element={<Register/>} />
     <Route path="/login" element={<Login/>} />
+    <Route path="/" element={<h1>welcome to the home page</h1>} />
+
     </Routes>
     </>
   )
