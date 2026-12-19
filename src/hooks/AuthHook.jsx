@@ -1,4 +1,4 @@
-import { useContext } from "react"
+import { useContext} from "react"
 import {registerController,loginController,logoutController} from "../services/auth/authApi"
 import {providerContext} from "../context/UserContext"
 
@@ -36,10 +36,22 @@ const {setUser,setLoading}=context
 
       const handlerLogout=async()=>{
         setLoading(true)
-      const data= await logoutController()
+        try {
+          const data= await logoutController()
       setUser(null)
-      setLoading(false)
+        } catch (error) {
+          console.log(error);
+          return error
+          
+        }finally{setLoading(false)}
     }
+
+
+
+
+
     return {handlerRegister,handlerLogin,handlerLogout}
 }
+
+
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 import { useAuth } from "../hooks/AuthHook";
 import { useNavigate } from 'react-router-dom';
@@ -6,10 +6,11 @@ import { useNavigate } from 'react-router-dom';
 const Login = () => {
 const{loading,handlerLogin}=useAuth()
 
+  const navigate=useNavigate()
+
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
 
-  const navigate=useNavigate()
 
 const handlerSubmit=async(e)=>{
     e.preventDefault()

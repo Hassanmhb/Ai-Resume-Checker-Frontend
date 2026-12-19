@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
   import {useAuth }from "../hooks/AuthHook"
 import { useNavigate } from 'react-router-dom';
 
@@ -11,16 +11,16 @@ const Register = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
 
-  const usenavigate=useNavigate()
+  const navigate=useNavigate()
 
   const handler=async(e)=>{
    e.preventDefault()
    await handlerRegister({username,email,password})
-   usenavigate("/")
+   navigate("/")
 
   }
   if(loading){
-    return <h1>loading....</h1>
+    return(<main><h1>loading....</h1></main>)
   }
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
