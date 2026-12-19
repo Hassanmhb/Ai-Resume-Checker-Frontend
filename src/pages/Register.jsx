@@ -20,7 +20,7 @@ const Register = () => {
 
   }
   if(loading){
-    <h1>loading....</h1>
+    return <h1>loading....</h1>
   }
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">

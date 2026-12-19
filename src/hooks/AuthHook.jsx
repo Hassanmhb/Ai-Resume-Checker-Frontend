@@ -8,17 +8,31 @@ const {setUser,setLoading}=context
 
     const handlerRegister=async({username,email,password})=>{
         setLoading(true)
-      const data= await registerController({username,email,password})
+        try {
+            const data= await registerController({username,email,password})
       setUser(data.user)
+        } catch (error) {
+          console.log(error);
+          return error 
+          
+        }finally{
       setLoading(false)
+
+        }
+    
     }
 
       const handlerLogin=async({email,password})=>{
         setLoading(true)
-      const data= await loginController({email,password})
+        try{
+ const data= await loginController({email,password})
       setUser(data.user)
-      setLoading(false)
-    }
+        }catch(error){
+          console.log(error);
+          return error
+        }finally{
+    setLoading(false)}
+      }  
 
       const handlerLogout=async()=>{
         setLoading(true)
