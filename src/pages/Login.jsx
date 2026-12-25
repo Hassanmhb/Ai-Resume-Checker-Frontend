@@ -23,7 +23,6 @@ const Login = () => {
         err?.message ||
         "Login failed! Please check your email and password.";
       setError(msg);
-      alert(msg);
       console.log(err);
     }
   };

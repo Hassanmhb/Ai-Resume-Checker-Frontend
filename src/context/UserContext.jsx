@@ -16,7 +16,7 @@ useEffect(() => {
       } catch (error) {
         setUser(null);
       } finally {
-        setLoading(false); // Chahe user mile ya error aaye, loading lazmi false hogi
+        setLoading(false); // Set loading to false after the request is completed
       }
     };
     getAndSetUser();

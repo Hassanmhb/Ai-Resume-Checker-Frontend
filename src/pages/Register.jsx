@@ -27,7 +27,6 @@ const Register = () => {
         err?.message ||
         "Registration failed! Please check your details and try again.";
       setError(msg);
-      alert(msg);
       console.log(err);
     }
   };

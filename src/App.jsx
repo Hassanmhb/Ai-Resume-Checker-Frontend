@@ -4,6 +4,8 @@ import { Route, Routes } from 'react-router-dom'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import {ProtectedRoute} from './ProtectedRoute'
+import Home from './pages/Home'
+import InterviewReport from './pages/InterviewReport'
 
 function App() {
 
@@ -12,7 +14,8 @@ function App() {
     <Routes>
     <Route path="/register" element={<Register/>} />
     <Route path="/login" element={<Login/>} />
-   <Route path="/" element={<ProtectedRoute><h1>welcome to the home page</h1></ProtectedRoute>}/>
+   <Route path="/" element={<ProtectedRoute><Home/></ProtectedRoute>}/>
+   <Route path="/report/:id" element={<InterviewReport/>} />
 
     </Routes>
     </>

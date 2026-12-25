@@ -11,8 +11,7 @@ const registerController=async({username,email,password})=>{
 )
     return response.data
     } catch (error) {
-       console.log(error);
-       return error
+       throw error
        
     }
 
@@ -25,10 +24,9 @@ const loginController=async({email,password})=>{
         password
     },
 {withCredentials:true})
-return response.data
-        
-    } catch (error) {
-        throw new Error("user can't Login")
+return response.data}
+ catch (error) {
+     throw error
     }
     
 }

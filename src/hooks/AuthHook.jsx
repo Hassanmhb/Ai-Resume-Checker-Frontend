@@ -13,7 +13,7 @@ const {setUser,setLoading}=context
       setUser(data.user)
         } catch (error) {
           console.log(error);
-          return error 
+          throw error
           
         }finally{
       setLoading(false)
@@ -29,7 +29,7 @@ const {setUser,setLoading}=context
       setUser(data.user)
         }catch(error){
           console.log(error);
-          return error
+          throw error
         }finally{
     setLoading(false)}
       }  
@@ -41,8 +41,7 @@ const {setUser,setLoading}=context
       setUser(null)
         } catch (error) {
           console.log(error);
-          return error
-          
+          throw error
         }finally{setLoading(false)}
     }
 
