@@ -80,6 +80,7 @@ const sampleReport = {
 };
 
 const InterviewReport = ({ report = sampleReport }) => {
+  
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('technical'); // 'technical' | 'behavioral' | 'roadmap'
 

@@ -10,7 +10,7 @@ const api=axios.create({
 
 export async function interviewReportGenerate({selfDescription,jobDescription,resumeFile}){
 
-    const formdata=new formData()
+    const formdata=new FormData()
     formdata.append("selfDescription",selfDescription)
     formdata.append("jobDescription",jobDescription)
     formdata.append("resume",resumeFile)

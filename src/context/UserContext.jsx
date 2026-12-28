@@ -15,6 +15,8 @@ useEffect(() => {
         setUser(data.user);
       } catch (error) {
         setUser(null);
+        console.log(error);
+        
       } finally {
         setLoading(false); // Set loading to false after the request is completed
       }

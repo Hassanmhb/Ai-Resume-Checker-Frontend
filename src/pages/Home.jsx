@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/AuthHook';
+import { useInterviewRep } from '../interview/hook/interviewCustomHook';
 
 const Home = () => {
   const { user, handlerLogout } = useAuth();
+  const { generateReportinterview, loading } = useInterviewRep();
   const navigate = useNavigate();
 
   const [jobDescription, setJobDescription] = useState('');
   const [selfDescription, setSelfDescription] = useState('');
   const [resumeFile, setResumeFile] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
@@ -21,22 +22,24 @@ const Home = () => {
       return;
     }
 
-    setLoading(true);
     try {
-      const formData = new FormData();
-      formData.append('resume', resumeFile);
-      formData.append('jobDescription', jobDescription.trim());
-      formData.append('selfDescription', selfDescription.trim());
+      const data = await generateReportinterview({
+        jobDescription: jobDescription.trim(),
+        selfDescription: selfDescription.trim(),
+        resumeFile,
+      });
 
-      // TODO: Yahan apni API call lagayein
-      // const data = await generateInterviewReportController(formData);
-      // navigate(`/report/${data.interviewReport._id}`);
-
-      console.log('Ready to send:', resumeFile.name);
+      if (data?._id) {
+        navigate(`/report/${data._id}`);
+      } else {
+        setError('Report generated, but ID was missing. Please try again.');
+      }
     } catch (err) {
-      setError(err?.response?.data?.message || 'Something went wrong. Please try again.');
-    } finally {
-      setLoading(false);
+      setError(
+        err?.response?.data?.message ||
+          err?.message ||
+          'Something went wrong. Please try again.'
+      );
     }
   };
 
@@ -47,7 +50,7 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 relative overflow-x-hidden selection:bg-indigo-500/30">
-      {/* Unique Background: Subtle Grid + Ambient Glow */}
+      {/* Subtle Grid + Ambient Glow */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#1e293b26_1px,transparent_1px),linear-gradient(to_bottom,#1e293b26_1px,transparent_1px)] bg-[size:32px_32px]" />
       <div className="pointer-events-none absolute top-[-140px] left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-linear-to-r from-indigo-600/25 via-cyan-500/15 to-indigo-600/20 blur-3xl rounded-full" />
 
@@ -126,7 +129,6 @@ const Home = () => {
         >
           {/* Left Panel: Job & Profile Inputs */}
           <div className="lg:col-span-7 bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-800/90 shadow-2xl shadow-black/40 overflow-hidden">
-            {/* Panel Header */}
             <div className="px-6 py-4 bg-slate-900 border-b border-slate-800/80 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <span className="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 flex items-center justify-center text-xs font-bold">
@@ -181,7 +183,6 @@ const Home = () => {
 
           {/* Right Panel: Resume Upload & Generate Action */}
           <div className="lg:col-span-5 bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-800/90 shadow-2xl shadow-black/40 overflow-hidden">
-            {/* Panel Header */}
             <div className="px-6 py-4 bg-slate-900 border-b border-slate-800/80 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <span className="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-400/25 text-cyan-300 flex items-center justify-center text-xs font-bold">

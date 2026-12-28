@@ -50,7 +50,7 @@ const getMeController=async()=>{
 return response.data
         
     } catch (error) {
-       throw new Error("user can't get data")
+       console.log("user can't get data",error.message)
     }
     
 }

@@ -2,41 +2,43 @@ import { useContext } from "react"
 import { InterviewReport } from "./InterviewContext"
 import { getAllInterviews, interviewReportGenerate, interviewReportGenerateById } from "../../services/auth/interviewApi"
 
-export const useInterviewRep=(req,res)=>{
+export const useInterviewRep=()=>{
    const context= useContext(InterviewReport)
    if(!context){
     return "context not working"
    }
-   const {report, setReport, reports, setReports,loading, setLoading}=req.body
+   const {report, setReport, reports, setReports,loading, setLoading}=context
 
-   const generateReportinterview=({jobDescription,selfDescription,resumeFile})=>{
+   const generateReportinterview= async({jobDescription,selfDescription,resumeFile})=>{
     setLoading(true)
     try{
-    const response= interviewReportGenerate({jobDescription,selfDescription,resumeFile})
-    setReport(response)
+    const response= await interviewReportGenerate({jobDescription,selfDescription,resumeFile})
+    setReport(response.interviewReportAiModel)
+    return response.interviewReportAiModel
     }
     catch(error){
-      return error
+      console.log("error in generating report",error)
+      throw error
     }finally{
     setLoading(false)}
    }
 
-   const generateReportinterviewById=(interviewId)=>{
+   const generateReportinterviewById= async(interviewId)=>{
     setLoading(true)
     try{
-    const response= interviewReportGenerateById(interviewId)
-    setReport(response.InterviewReport)}
+    const response= await interviewReportGenerateById(interviewId)
+    setReport(response.interviewRepCheck)}
     catch(error){
       return error
     }
     setLoading(false)
    }
 
-   const getAllReportinterview=()=>{
+   const getAllReportinterview= async()=>{
     setLoading(true)
     try{
-    const response= getAllInterviews()
-    setReports(response.InterviewReport)
+    const response= await getAllInterviews()
+    setReports(response.getuserReport)
    }catch(error){
       return error
    }finally{
