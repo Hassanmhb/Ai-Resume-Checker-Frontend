@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useInterviewRep } from '../interview/hook/interviewCustomHook';
 
+// Maximum saved reports allowed per user (matches backend MAX_SAVED_REPORTS = 4)
+const MAX_SAVED_REPORTS = 4;
+
 const MyReports = () => {
   const navigate = useNavigate();
 
@@ -35,6 +38,7 @@ const MyReports = () => {
 
   // Safe array fallback so .length and .map() never crash
   const reportList = reports || [];
+  const isStorageFull = reportList.length >= MAX_SAVED_REPORTS;
 
   // Dynamic badge styling based on match score
   const getScoreBadge = (score) => {
@@ -93,18 +97,28 @@ const MyReports = () => {
                 Dashboard
               </p>
               <h1 className="text-sm sm:text-base font-bold text-white truncate">
-                My Reports ({reportList.length})
+                My Reports ({reportList.length} / {MAX_SAVED_REPORTS})
               </h1>
             </div>
           </div>
 
-          {/* Right: New Analysis Button */}
+          {/* Right: New Report Button (disabled visually when 4/4 saved) */}
           <button
             type="button"
+            disabled={isStorageFull}
             onClick={() => navigate('/')}
-            className="flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-linear-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 rounded-xl shadow-lg shadow-red-600/25 transition-all duration-200 active:scale-95 cursor-pointer shrink-0"
+            title={
+              isStorageFull
+                ? 'Delete an old report to generate a new one (Max 4 saved).'
+                : 'Generate a new report'
+            }
+            className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-200 shrink-0 ${
+              isStorageFull
+                ? 'bg-zinc-800 text-zinc-500 border border-zinc-700 cursor-not-allowed'
+                : 'text-white bg-linear-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 shadow-lg shadow-red-600/25 active:scale-95 cursor-pointer'
+            }`}
           >
-            <span>+ New Report</span>
+            <span>{isStorageFull ? 'Limit Reached (4/4)' : '+ New Report'}</span>
           </button>
         </div>
       </header>
@@ -112,14 +126,27 @@ const MyReports = () => {
       {/* Main Content */}
       <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
         {/* Section Heading */}
-        <div className="mb-8">
+        <div className="mb-6">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Saved Interview Reports
           </h2>
           <p className="text-sm text-zinc-400 mt-1.5">
-            Review your past analyses, check match scores, or remove old reports.
+            Review your past analyses, check match scores, or remove old reports (maximum {MAX_SAVED_REPORTS} saved).
           </p>
         </div>
+
+        {/* Storage Full Warning Banner (shown only when 4/4 reports exist) */}
+        {isStorageFull && (
+          <div className="mb-6 flex items-start gap-3 bg-amber-500/10 border border-amber-500/30 text-amber-300 rounded-xl px-4 py-3 text-xs sm:text-sm">
+            <svg className="w-5 h-5 shrink-0 mt-0.5 text-amber-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+            <p className="leading-relaxed">
+              <strong className="font-semibold text-amber-200">Storage full ({reportList.length}/{MAX_SAVED_REPORTS}):</strong>{' '}
+              You can only keep up to {MAX_SAVED_REPORTS} reports saved. Please delete an old report before generating a new one.
+            </p>
+          </div>
+        )}
 
         {/* Empty State (if no reports exist yet) */}
         {reportList.length === 0 ? (
