@@ -32,3 +32,5 @@ export async function getAllInterviews(){
     const response = await api.get("/api/interviewRouter/");
     return response.data;
 }
+
+
