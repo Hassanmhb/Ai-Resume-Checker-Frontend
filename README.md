@@ -1,19 +1,20 @@
-# React + Vite
+# ResumeAI — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend for **ResumeAI**, a full-stack MERN & GenAI interview preparation app that analyzes PDF resumes against target job descriptions using the Google Gemini API.
 
-Currently, two official plugins are available:
+## Backend Repository
+- **Backend API:** https://github.com/Hassanmhb/Ai-Resume-Checker
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Dark-themed dashboard built with React & Tailwind CSS
+- Secure login & register flow with cookie-based JWT auth
+- PDF resume upload & interactive interview report viewer (Match Score, Skill Gaps, Technical & Behavioral Qs, Preparation Roadmap)
+- `My Reports` dashboard with **4/4 storage limit indicator**, warning banner, and delete functionality
 
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Run Locally
+```bash
+git clone https://github.com/Hassanmhb/Ai-Resume-Checker-Frontend.git
+cd Ai-Resume-Checker-Frontend
+npm install
+npm run dev
+```
